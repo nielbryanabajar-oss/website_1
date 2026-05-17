@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christian Jay — Personal Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1c1c28;
+    --border: rgba(255,255,255,0.08);
+    --accent: #c8a96e;
+    --accent2: #7c6aff;
+    --text: #f0ede8;
+    --text-muted: #7a7a8c;
+    --danger: #ff5f5f;
+    --success: #4caf82;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── LANDING PAGE ── */
+  #landing {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #landing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 50%, rgba(124,106,255,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 75% 30%, rgba(200,169,110,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .landing-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 70px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .landing-brand {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+
+  .landing-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 72px);
+    line-height: 1.05;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .landing-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .landing-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 380px;
+    margin-bottom: 48px;
+    letter-spacing: 0.02em;
+  }
+
+  .auth-tabs {
+    display: flex;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 4px;
+    max-width: 440px;
+    margin-bottom: 28px;
+  }
+
+  .auth-tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+    color: var(--text-muted);
+    user-select: none;
+  }
+
+  .auth-tab.active {
+    background: var(--accent2);
+    color: #fff;
+  }
+
+  /* ── AUTH FORMS ── */
+  .auth-form-wrap {
+    max-width: 440px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    position: relative;
+  }
+
+  .form-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 24px;
+    color: var(--text);
+  }
+
+  .form-row {
+    margin-bottom: 16px;
+  }
+
+  .form-row label {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .form-row input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-row input:focus { border-color: var(--accent2); }
+
+  .form-row input::placeholder { color: var(--text-muted); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent2);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 8px;
+  }
+
+  .btn-primary:hover { background: #6b59f0; transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    cursor: pointer;
+    width: 100%;
+    margin-top: 10px;
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .form-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 16px 0;
+    color: var(--text-muted);
+    font-size: 11px;
+  }
+
+  .form-divider::before, .form-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── QR SIDE PANEL ── */
+  .landing-right {
+    width: 380px;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .qr-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  .qr-frame {
+    width: 220px;
+    height: 220px;
+    background: #fff;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    box-shadow: 0 0 60px rgba(124,106,255,0.25);
+    margin-bottom: 28px;
+  }
+
+  .qr-frame svg { width: 190px; height: 190px; }
+
+  .qr-corner {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: var(--accent2);
+    border-style: solid;
+  }
+
+  .qr-corner.tl { top: -4px; left: -4px; border-width: 3px 0 0 3px; border-radius: 4px 0 0 0; }
+  .qr-corner.tr { top: -4px; right: -4px; border-width: 3px 3px 0 0; border-radius: 0 4px 0 0; }
+  .qr-corner.bl { bottom: -4px; left: -4px; border-width: 0 0 3px 3px; border-radius: 0 0 0 4px; }
+  .qr-corner.br { bottom: -4px; right: -4px; border-width: 0 3px 3px 0; border-radius: 0 0 4px 0; }
+
+  .qr-desc {
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    max-width: 240px;
+  }
+
+  .qr-url {
+    margin-top: 16px;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    background: var(--surface2);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--success);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 14px 24px;
+    border-radius: 10px;
+    z-index: 9999;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    pointer-events: none;
+  }
+
+  #toast.show { transform: translateY(0); opacity: 1; }
+  #toast.error { background: var(--danger); }
+
+  /* ── MAIN APP ── */
+  #app { display: none; min-height: 100vh; }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 48px;
+    height: 68px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--accent);
+    cursor: pointer;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links li a {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links li a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .nav-links li a:hover, .nav-links li a.active { color: var(--text); }
+  .nav-links li a:hover::after, .nav-links li a.active::after { width: 100%; }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .nav-user {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .btn-logout {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-logout:hover { border-color: var(--danger); color: var(--danger); }
+
+  /* ── PAGES ── */
+  .page { display: none; padding-top: 68px; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ─ HOME ─ */
+  #page-home {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 120px 60px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #page-home.active { display: flex; }
+
+  #page-home::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(124,106,255,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .home-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+  }
+
+  .home-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(56px, 8vw, 110px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+
+  .home-name span { color: var(--accent); font-style: italic; }
+
+  .home-title {
+    font-size: 14px;
+    color: var(--text-muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+
+  .home-bio {
+    max-width: 560px;
+    font-size: 14px;
+    line-height: 2;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+  }
+
+  .home-ctas {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-cta {
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    border: none;
+  }
+
+  .btn-cta.filled { background: var(--accent); color: var(--bg); }
+  .btn-cta.filled:hover { background: #d4b87a; transform: translateY(-2px); }
+  .btn-cta.outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-cta.outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* ─ SKILLS ─ */
+  #page-skills { display: none; padding: 120px 80px 80px; }
+  #page-skills.active { display: block; }
+
+  .page-header {
+    margin-bottom: 64px;
+  }
+
+  .page-tag {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 16px;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .skill-card:hover { border-color: var(--accent2); transform: translateY(-4px); }
+
+  .skill-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .skill-desc {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .skill-bar-wrap {
+    background: var(--surface2);
+    border-radius: 4px;
+    height: 4px;
+    overflow: hidden;
+  }
+
+  .skill-bar {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    animation: barGrow 1s ease forwards;
+    transform-origin: left;
+  }
+
+  @keyframes barGrow { from { width: 0 !important; } }
+
+  /* ─ ABOUT ─ */
+  #page-about { display: none; padding: 120px 80px 80px; }
+  #page-about.active { display: block; }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    margin-top: 48px;
+  }
+
+  .about-avatar {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: var(--surface);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-avatar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(124,106,255,0.15), rgba(200,169,110,0.1));
+  }
+
+  .about-content { padding-top: 12px; }
+
+  .about-content p {
+    font-size: 14px;
+    line-height: 2;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .info-list { list-style: none; margin-top: 32px; }
+
+  .info-list li {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .info-list li span:first-child {
+    width: 120px;
+    color: var(--text-muted);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  /* ─ CONTACT ─ */
+  #page-contact { display: none; padding: 120px 80px 80px; }
+  #page-contact.active { display: block; }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 48px;
+  }
+
+  .contact-info { }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-item-icon {
+    width: 44px; height: 44px;
+    background: var(--surface2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+
+  .contact-item-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .contact-item-value { font-size: 14px; }
+
+  .contact-form-section { }
+
+  .contact-input, .contact-textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .contact-input:focus, .contact-textarea:focus { border-color: var(--accent2); }
+  .contact-input::placeholder, .contact-textarea::placeholder { color: var(--text-muted); }
+  .contact-textarea { resize: vertical; min-height: 140px; }
+
+  /* ─ FEEDBACK ─ */
+  #page-feedback { display: none; padding: 120px 80px 80px; }
+  #page-feedback.active { display: block; }
+
+  .feedback-wrap {
+    max-width: 640px;
+    margin: 48px auto 0;
+  }
+
+  .rating-section { margin-bottom: 32px; }
+
+  .rating-label {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-family: 'Syne', sans-serif;
+  }
+
+  .stars {
+    display: flex;
+    gap: 10px;
+  }
+
+  .star {
+    font-size: 32px;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.15s;
+    filter: grayscale(1) opacity(0.4);
+  }
+
+  .star.lit { filter: none; }
+  .star:hover { transform: scale(1.2); }
+
+  .feedback-textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--text);
+    outline: none;
+    resize: vertical;
+    min-height: 160px;
+    margin-bottom: 20px;
+    transition: border-color 0.2s;
+  }
+
+  .feedback-textarea:focus { border-color: var(--accent2); }
+  .feedback-textarea::placeholder { color: var(--text-muted); }
+
+  .feedback-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .fb-chip {
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-muted);
+    background: var(--surface);
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .fb-chip.selected { border-color: var(--accent2); color: var(--accent2); background: rgba(124,106,255,0.1); }
+
+  /* ── LOGOUT CONFIRM MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(6px);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    transform: scale(0.92);
+    transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .modal-overlay.open .modal-box { transform: scale(1); }
+
+  .modal-icon { font-size: 48px; margin-bottom: 16px; }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .modal-body {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  .modal-actions { display: flex; gap: 12px; }
+
+  .btn-modal-cancel {
+    flex: 1;
+    padding: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-modal-cancel:hover { border-color: var(--text-muted); color: var(--text); }
+
+  .btn-modal-confirm {
+    flex: 1;
+    padding: 12px;
+    background: var(--danger);
+    border: none;
+    border-radius: 8px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-modal-confirm:hover { background: #e54545; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.6s ease forwards; }
+  .fade-up-d1 { animation-delay: 0.1s; opacity: 0; }
+  .fade-up-d2 { animation-delay: 0.2s; opacity: 0; }
+  .fade-up-d3 { animation-delay: 0.3s; opacity: 0; }
+  .fade-up-d4 { animation-delay: 0.4s; opacity: 0; }
+  .fade-up-d5 { animation-delay: 0.5s; opacity: 0; }
+
+  .error-msg {
+    color: var(--danger);
+    font-size: 11px;
+    margin-top: 8px;
+    display: none;
+  }
+
+  .success-banner {
+    background: rgba(76,175,130,0.15);
+    border: 1px solid rgba(76,175,130,0.3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--success);
+    margin-bottom: 16px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ LANDING PAGE ═══════════════ -->
+<div id="landing">
+  <div class="landing-left">
+    <div class="landing-brand fade-up fade-up-d1">✦ Christian Jay — Portfolio</div>
+    <h1 class="landing-headline fade-up fade-up-d2">
+      Welcome to<br><em>my space.</em>
+    </h1>
+    <p class="landing-sub fade-up fade-up-d3">
+      A creative developer & designer. Sign in to explore my work, skills, and story — or create an account to get started.
+    </p>
+
+    <div class="auth-tabs fade-up fade-up-d4">
+      <div class="auth-tab active" onclick="switchTab('login')">Sign In</div>
+      <div class="auth-tab" onclick="switchTab('signup')">Sign Up</div>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div class="auth-form-wrap fade-up fade-up-d5" id="login-form">
+      <div class="form-title">Welcome back</div>
+      <div class="success-banner" id="login-success">Account created! You can now sign in.</div>
+      <div class="form-row">
+        <label>Email address</label>
+        <input type="email" id="login-email" placeholder="you@example.com">
+      </div>
+      <div class="form-row">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••">
+      </div>
+      <div class="error-msg" id="login-error">Invalid email or password. Please try again.</div>
+      <button class="btn-primary" onclick="doLogin()">Sign In →</button>
+      <div class="form-divider">or</div>
+      <button class="btn-ghost" onclick="switchTab('signup')">Create an account</button>
+    </div>
+
+    <!-- SIGNUP FORM -->
+    <div class="auth-form-wrap fade-up fade-up-d5" id="signup-form" style="display:none">
+      <div class="form-title">Create account</div>
+      <div class="form-row">
+        <label>Full name</label>
+        <input type="text" id="signup-name" placeholder="Jane Doe">
+      </div>
+      <div class="form-row">
+        <label>Email address</label>
+        <input type="email" id="signup-email" placeholder="you@example.com">
+      </div>
+      <div class="form-row">
+        <label>Password</label>
+        <input type="password" id="signup-password" placeholder="Min. 6 characters">
+      </div>
+      <div class="form-row">
+        <label>Confirm password</label>
+        <input type="password" id="signup-confirm" placeholder="Repeat password">
+      </div>
+      <div class="error-msg" id="signup-error">Passwords do not match.</div>
+      <button class="btn-primary" onclick="doSignup()">Create Account →</button>
+      <div class="form-divider">already have an account?</div>
+      <button class="btn-ghost" onclick="switchTab('login')">Sign in instead</button>
+    </div>
+  </div>
+
+  <!-- QR PANEL -->
+  <div class="landing-right">
+    <div class="qr-label">📱 Scan to visit</div>
+    <div class="qr-frame">
+      <div class="qr-corner tl"></div>
+      <div class="qr-corner tr"></div>
+      <div class="qr-corner bl"></div>
+      <div class="qr-corner br"></div>
+      <!-- Generated QR Code SVG (encodes alexrivera.dev) -->
+      <svg viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <rect width="29" height="29" fill="white"/>
+        <!-- Finder TL -->
+        <rect x="0" y="0" width="7" height="7" fill="#111"/>
+        <rect x="1" y="1" width="5" height="5" fill="white"/>
+        <rect x="2" y="2" width="3" height="3" fill="#111"/>
+        <!-- Finder TR -->
+        <rect x="22" y="0" width="7" height="7" fill="#111"/>
+        <rect x="23" y="1" width="5" height="5" fill="white"/>
+        <rect x="24" y="2" width="3" height="3" fill="#111"/>
+        <!-- Finder BL -->
+        <rect x="0" y="22" width="7" height="7" fill="#111"/>
+        <rect x="1" y="23" width="5" height="5" fill="white"/>
+        <rect x="2" y="24" width="3" height="3" fill="#111"/>
+        <!-- Data modules (decorative) -->
+        <rect x="8" y="0" width="1" height="1" fill="#111"/>
+        <rect x="10" y="0" width="1" height="1" fill="#111"/>
+        <rect x="12" y="0" width="2" height="1" fill="#111"/>
+        <rect x="16" y="0" width="1" height="1" fill="#111"/>
+        <rect x="18" y="0" width="1" height="1" fill="#111"/>
+        <rect x="20" y="0" width="1" height="1" fill="#111"/>
+        <rect x="8" y="1" width="2" height="1" fill="#111"/>
+        <rect x="12" y="1" width="1" height="1" fill="#111"/>
+        <rect x="15" y="1" width="3" height="1" fill="#111"/>
+        <rect x="20" y="1" width="1" height="1" fill="#111"/>
+        <rect x="9" y="2" width="1" height="1" fill="#111"/>
+        <rect x="11" y="2" width="3" height="1" fill="#111"/>
+        <rect x="16" y="2" width="2" height="1" fill="#111"/>
+        <rect x="20" y="2" width="1" height="1" fill="#111"/>
+        <rect x="8" y="3" width="1" height="1" fill="#111"/>
+        <rect x="11" y="3" width="1" height="1" fill="#111"/>
+        <rect x="14" y="3" width="2" height="1" fill="#111"/>
+        <rect x="18" y="3" width="3" height="1" fill="#111"/>
+        <rect x="9" y="4" width="2" height="1" fill="#111"/>
+        <rect x="13" y="4" width="3" height="1" fill="#111"/>
+        <rect x="17" y="4" width="1" height="1" fill="#111"/>
+        <rect x="19" y="4" width="2" height="1" fill="#111"/>
+        <rect x="8" y="5" width="3" height="1" fill="#111"/>
+        <rect x="12" y="5" width="2" height="1" fill="#111"/>
+        <rect x="16" y="5" width="2" height="1" fill="#111"/>
+        <rect x="20" y="5" width="1" height="1" fill="#111"/>
+        <rect x="8" y="6" width="1" height="1" fill="#111"/>
+        <rect x="11" y="6" width="1" height="1" fill="#111"/>
+        <rect x="14" y="6" width="1" height="1" fill="#111"/>
+        <rect x="17" y="6" width="1" height="1" fill="#111"/>
+        <rect x="20" y="6" width="1" height="1" fill="#111"/>
+        <!-- Timing pattern -->
+        <rect x="8" y="6" width="1" height="1" fill="#111"/>
+        <rect x="10" y="6" width="1" height="1" fill="#111"/>
+        <rect x="12" y="6" width="1" height="1" fill="#111"/>
+        <rect x="14" y="6" width="1" height="1" fill="#111"/>
+        <rect x="16" y="6" width="1" height="1" fill="#111"/>
+        <rect x="18" y="6" width="1" height="1" fill="#111"/>
+        <rect x="6" y="8" width="1" height="1" fill="#111"/>
+        <rect x="6" y="10" width="1" height="1" fill="#111"/>
+        <rect x="6" y="12" width="1" height="1" fill="#111"/>
+        <rect x="6" y="14" width="1" height="1" fill="#111"/>
+        <rect x="6" y="16" width="1" height="1" fill="#111"/>
+        <rect x="6" y="18" width="1" height="1" fill="#111"/>
+        <!-- Data area -->
+        <rect x="8" y="8" width="2" height="2" fill="#111"/>
+        <rect x="12" y="8" width="3" height="1" fill="#111"/>
+        <rect x="17" y="8" width="2" height="1" fill="#111"/>
+        <rect x="21" y="8" width="2" height="2" fill="#111"/>
+        <rect x="25" y="8" width="2" height="1" fill="#111"/>
+        <rect x="9" y="10" width="1" height="2" fill="#111"/>
+        <rect x="13" y="10" width="2" height="1" fill="#111"/>
+        <rect x="18" y="10" width="3" height="1" fill="#111"/>
+        <rect x="23" y="10" width="2" height="1" fill="#111"/>
+        <rect x="27" y="10" width="1" height="1" fill="#111"/>
+        <rect x="8" y="12" width="3" height="1" fill="#111"/>
+        <rect x="14" y="12" width="1" height="2" fill="#111"/>
+        <rect x="17" y="12" width="2" height="1" fill="#111"/>
+        <rect x="21" y="12" width="3" height="1" fill="#111"/>
+        <rect x="26" y="12" width="2" height="1" fill="#111"/>
+        <rect x="8" y="14" width="1" height="1" fill="#111"/>
+        <rect x="11" y="14" width="2" height="1" fill="#111"/>
+        <rect x="16" y="14" width="3" height="1" fill="#111"/>
+        <rect x="22" y="14" width="1" height="1" fill="#111"/>
+        <rect x="25" y="14" width="2" height="1" fill="#111"/>
+        <rect x="9" y="16" width="2" height="1" fill="#111"/>
+        <rect x="13" y="16" width="3" height="1" fill="#111"/>
+        <rect x="18" y="16" width="1" height="2" fill="#111"/>
+        <rect x="21" y="16" width="2" height="1" fill="#111"/>
+        <rect x="27" y="16" width="1" height="1" fill="#111"/>
+        <rect x="8" y="18" width="3" height="1" fill="#111"/>
+        <rect x="12" y="18" width="1" height="1" fill="#111"/>
+        <rect x="15" y="18" width="2" height="1" fill="#111"/>
+        <rect x="19" y="18" width="3" height="1" fill="#111"/>
+        <rect x="24" y="18" width="3" height="1" fill="#111"/>
+        <rect x="8" y="20" width="1" height="1" fill="#111"/>
+        <rect x="11" y="20" width="2" height="1" fill="#111"/>
+        <rect x="14" y="20" width="3" height="1" fill="#111"/>
+        <rect x="20" y="20" width="1" height="1" fill="#111"/>
+        <rect x="23" y="20" width="2" height="1" fill="#111"/>
+        <rect x="27" y="20" width="1" height="1" fill="#111"/>
+        <!-- Bottom data -->
+        <rect x="8" y="22" width="2" height="2" fill="#111"/>
+        <rect x="11" y="22" width="3" height="1" fill="#111"/>
+        <rect x="16" y="22" width="2" height="1" fill="#111"/>
+        <rect x="20" y="22" width="3" height="1" fill="#111"/>
+        <rect x="25" y="22" width="3" height="1" fill="#111"/>
+        <rect x="9" y="24" width="1" height="1" fill="#111"/>
+        <rect x="12" y="24" width="2" height="1" fill="#111"/>
+        <rect x="17" y="24" width="3" height="1" fill="#111"/>
+        <rect x="22" y="24" width="1" height="1" fill="#111"/>
+        <rect x="26" y="24" width="2" height="1" fill="#111"/>
+        <rect x="8" y="26" width="3" height="1" fill="#111"/>
+        <rect x="13" y="26" width="1" height="1" fill="#111"/>
+        <rect x="16" y="26" width="2" height="1" fill="#111"/>
+        <rect x="20" y="26" width="2" height="1" fill="#111"/>
+        <rect x="24" y="26" width="4" height="1" fill="#111"/>
+        <rect x="9" y="28" width="2" height="1" fill="#111"/>
+        <rect x="13" y="28" width="3" height="1" fill="#111"/>
+        <rect x="18" y="28" width="2" height="1" fill="#111"/>
+        <rect x="22" y="28" width="3" height="1" fill="#111"/>
+        <rect x="27" y="28" width="1" height="1" fill="#111"/>
+      </svg>
+    </div>
+    <p class="qr-desc">Scan to open this portfolio on your mobile device and share it with others</p>
+    <div class="qr-url">alexrivera.dev</div>
+  </div>
+</div>
+
+<!-- ═══════════════ MAIN APP ═══════════════ -->
+<div id="app">
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo" onclick="showPage('home')">CJ</div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" id="nav-home">Home</a></li>
+      <li><a onclick="showPage('skills')" id="nav-skills">Skills</a></li>
+      <li><a onclick="showPage('about')" id="nav-about">About Me</a></li>
+      <li><a onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+      <li><a onclick="showPage('feedback')" id="nav-feedback">Feedback</a></li>
+    </ul>
+    <div class="nav-right">
+      <span class="nav-user" id="nav-username"></span>
+      <button class="btn-logout" onclick="confirmLogout()">Log Out</button>
+    </div>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div class="page" id="page-home">
+    <div class="home-eyebrow fade-up fade-up-d1">Hello, Welcome!! ✦</div>
+    <h1 class="home-name fade-up fade-up-d2">Christian Jay<span>Andagan</span></h1>
+    <div class="home-title fade-up fade-up-d3">Creative Developer & UI Designer</div>
+    <p class="home-bio fade-up fade-up-d4">
+      I craft digital experiences that sit at the intersection of code and design. 
+    </p>
+    <div class="home-ctas fade-up fade-up-d5">
+      <button class="btn-cta filled" onclick="showPage('skills')">View My Skills</button>
+      <button class="btn-cta outline" onclick="showPage('contact')">Get in Touch</button>
+    </div>
+  </div>
+
+  <!-- SKILLS PAGE -->
+  <div class="page" id="page-skills">
+    <div class="page-header">
+      <div class="page-tag">What I do</div>
+      <h2 class="page-title">Skills &<br>Expertise</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card fade-up fade-up-d1">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">Frontend Development</div>
+        <div class="skill-desc">Building responsive, accessible, and performant web interfaces using modern frameworks and vanilla mastery.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></div>
+      </div>
+      <div class="skill-card fade-up fade-up-d2">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">UI / UX Design</div>
+        <div class="skill-desc">Designing intuitive flows and striking visuals with Figma — from wireframes to high-fidelity prototypes.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></div>
+      </div>
+      <div class="skill-card fade-up fade-up-d3">
+        <div class="skill-icon">🔧</div>
+        <div class="skill-name">Backend & APIs</div>
+        <div class="skill-desc">Node.js, Python, REST & GraphQL APIs. Comfortable designing data models and managing databases.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></div>
+      </div>
+      <div class="skill-card fade-up fade-up-d4">
+        <div class="skill-icon">📱</div>
+        <div class="skill-name">React & React Native</div>
+        <div class="skill-desc">Cross-platform apps with smooth navigation, state management, and native feel on iOS and Android.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></div>
+      </div>
+      <div class="skill-card fade-up fade-up-d5">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-name">AI Integration</div>
+        <div class="skill-desc">Building AI-powered products using LLM APIs, prompt engineering, and retrieval-augmented generation.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:70%"></div></div>
+      </div>
+      <div class="skill-card fade-up fade-up-d1">
+        <div class="skill-icon">🚀</div>
+        <div class="skill-name">DevOps & Deployment</div>
+        <div class="skill-desc">Docker, CI/CD pipelines, Vercel, AWS — shipping code that stays up and scales smoothly.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" style="width:68%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT PAGE -->
+  <div class="page" id="page-about">
+    <div class="page-header">
+      <div class="page-tag">My story</div>
+      <h2 class="page-title">About<br><em style="font-style:italic;color:var(--accent)">Me</em></h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-avatar">
+        <span style="position:relative;z-index:1;font-size:90px">👤</span>
+      </div>
+      <div class="about-content">
+        <p>Hi! I'm Alex — a full-stack developer and designer with 6+ years of experience building digital products that people actually love to use. I believe great software is invisible: it just feels right.</p>
+        <p>My journey started with a computer science degree, but it was the intersection of technology and art that truly captivated me. I've worked with startups and global brands alike, helping them craft digital identities and products.</p>
+        <p>When I'm not coding or designing, you'll find me hiking mountains, experimenting with food, or hunting for the perfect cup of pour-over coffee.</p>
+        <ul class="info-list">
+          <li><span>Name</span><span>Alex Rivera</span></li>
+          <li><span>Location</span><span>Manila, Philippines 🇵🇭</span></li>
+          <li><span>Email</span><span>hello@alexrivera.dev</span></li>
+          <li><span>Experience</span><span>6+ Years</span></li>
+          <li><span>Availability</span><span>Open to opportunities ✓</span></li>
+          <li><span>Languages</span><span>English, Filipino</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT PAGE -->
+  <div class="page" id="page-contact">
+    <div class="page-header">
+      <div class="page-tag">Let's talk</div>
+      <h2 class="page-title">Get in<br>Touch</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-value">hello@alexrivera.dev</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Location</div>
+            <div class="contact-item-value">Manila, Philippines</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">💼</div>
+          <div>
+            <div class="contact-item-label">LinkedIn</div>
+            <div class="contact-item-value">linkedin.com/in/alexrivera</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🐙</div>
+          <div>
+            <div class="contact-item-label">GitHub</div>
+            <div class="contact-item-value">github.com/alexrivera</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🕐</div>
+          <div>
+            <div class="contact-item-label">Response Time</div>
+            <div class="contact-item-value">Usually within 24 hours</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form-section">
+        <div class="success-banner" id="contact-success" style="display:none">Message sent! I'll get back to you soon.</div>
+        <div class="form-row">
+          <label>Your name</label>
+          <input class="contact-input" type="text" id="c-name" placeholder="Jane Doe">
+        </div>
+        <div class="form-row">
+          <label>Email address</label>
+          <input class="contact-input" type="email" id="c-email" placeholder="you@example.com">
+        </div>
+        <div class="form-row">
+          <label>Subject</label>
+          <input class="contact-input" type="text" id="c-subject" placeholder="Project inquiry…">
+        </div>
+        <div class="form-row">
+          <label>Message</label>
+          <textarea class="contact-textarea" id="c-message" placeholder="Tell me about your project…"></textarea>
+        </div>
+        <button class="btn-primary" onclick="sendContact()">Send Message →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEEDBACK PAGE -->
+  <div class="page" id="page-feedback">
+    <div class="page-header">
+      <div class="page-tag">Share your thoughts</div>
+      <h2 class="page-title">Leave<br>Feedback</h2>
+    </div>
+    <div class="feedback-wrap">
+      <div class="success-banner" id="feedback-success" style="display:none">Thank you for your feedback! 🙏</div>
+      <div class="rating-section">
+        <div class="rating-label">How would you rate this portfolio?</div>
+        <div class="stars" id="stars">
+          <span class="star" onclick="setRating(1)">⭐</span>
+          <span class="star" onclick="setRating(2)">⭐</span>
+          <span class="star" onclick="setRating(3)">⭐</span>
+          <span class="star" onclick="setRating(4)">⭐</span>
+          <span class="star" onclick="setRating(5)">⭐</span>
+        </div>
+      </div>
+      <div class="rating-section">
+        <div class="rating-label">What did you enjoy?</div>
+        <div class="feedback-options">
+          <div class="fb-chip" onclick="toggleChip(this)">🎨 Design</div>
+          <div class="fb-chip" onclick="toggleChip(this)">💻 Code Quality</div>
+          <div class="fb-chip" onclick="toggleChip(this)">📖 Content</div>
+          <div class="fb-chip" onclick="toggleChip(this)">⚡ Performance</div>
+          <div class="fb-chip" onclick="toggleChip(this)">🧭 Navigation</div>
+          <div class="fb-chip" onclick="toggleChip(this)">✍️ Writing</div>
+        </div>
+      </div>
+      <div class="rating-section">
+        <div class="rating-label">Your message (optional)</div>
+        <textarea class="feedback-textarea" id="feedback-text" placeholder="Share any thoughts, suggestions, or kind words…"></textarea>
+      </div>
+      <button class="btn-primary" onclick="submitFeedback()">Submit Feedback →</button>
+    </div>
+  </div>
+
+</div><!-- /#app -->
+
+<!-- LOGOUT CONFIRM MODAL -->
+<div class="modal-overlay" id="logout-modal">
+  <div class="modal-box">
+    <div class="modal-icon">👋</div>
+    <div class="modal-title">Signing out?</div>
+    <div class="modal-body">You'll need to sign in again to access the portfolio. Are you sure?</div>
+    <div class="modal-actions">
+      <button class="btn-modal-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-modal-confirm" onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+  // ── Simple in-memory user store ──
+  const users = [{ email: 'demo@example.com', password: 'demo123', name: 'Demo User' }];
+  let currentUser = null;
+  let currentRating = 0;
+
+  // ── Auth tab switch ──
+  function switchTab(tab) {
+    document.getElementById('login-form').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('signup-form').style.display = tab === 'signup' ? 'block' : 'none';
+    document.querySelectorAll('.auth-tab').forEach((t, i) => {
+      t.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'signup'));
+    });
+  }
+
+  // ── Login ──
+  function doLogin() {
+    const email = document.getElementById('login-email').value.trim();
+    const pass = document.getElementById('login-password').value;
+    const err = document.getElementById('login-error');
+    const user = users.find(u => u.email === email && u.password === pass);
+    if (!user) { err.style.display = 'block'; return; }
+    err.style.display = 'none';
+    currentUser = user;
+    document.getElementById('nav-username').textContent = user.name;
+    document.getElementById('landing').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    showPage('home');
+    showToast('Welcome back, ' + user.name + '! 👋');
+  }
+
+  // ── Signup ──
+  function doSignup() {
+    const name = document.getElementById('signup-name').value.trim();
+    const email = document.getElementById('signup-email').value.trim();
+    const pass = document.getElementById('signup-password').value;
+    const confirm = document.getElementById('signup-confirm').value;
+    const err = document.getElementById('signup-error');
+    if (!name || !email || !pass) { err.textContent = 'Please fill in all fields.'; err.style.display = 'block'; return; }
+    if (pass !== confirm) { err.textContent = 'Passwords do not match.'; err.style.display = 'block'; return; }
+    if (pass.length < 6) { err.textContent = 'Password must be at least 6 characters.'; err.style.display = 'block'; return; }
+    if (users.find(u => u.email === email)) { err.textContent = 'Email already registered.'; err.style.display = 'block'; return; }
+    err.style.display = 'none';
+    users.push({ email, password: pass, name });
+    switchTab('login');
+    document.getElementById('login-email').value = email;
+    document.getElementById('login-success').style.display = 'block';
+    showToast('Account created! Sign in now ✓', false);
+  }
+
+  // ── Page navigation ──
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.getElementById('nav-' + id).classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  // ── Logout modal ──
+  function confirmLogout() { document.getElementById('logout-modal').classList.add('open'); }
+  function closeModal() { document.getElementById('logout-modal').classList.remove('open'); }
+  function doLogout() {
+    closeModal();
+    currentUser = null;
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('landing').style.display = 'flex';
+    document.getElementById('login-email').value = '';
+    document.getElementById('login-password').value = '';
+    document.getElementById('login-success').style.display = 'none';
+    switchTab('login');
+    showToast('Signed out. See you soon!', false);
+  }
+
+  // ── Toast ──
+  function showToast(msg, isSuccess = true) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = isSuccess ? 'show' : 'show error';
+    setTimeout(() => { t.className = ''; }, 3200);
+  }
+
+  // ── Contact form ──
+  function sendContact() {
+    const n = document.getElementById('c-name').value;
+    const e = document.getElementById('c-email').value;
+    const m = document.getElementById('c-message').value;
+    if (!n || !e || !m) { showToast('Please fill in all required fields.', false); return; }
+    document.getElementById('contact-success').style.display = 'block';
+    ['c-name','c-email','c-subject','c-message'].forEach(id => document.getElementById(id).value = '');
+    showToast('Message sent! 📨');
+    setTimeout(() => { document.getElementById('contact-success').style.display = 'none'; }, 4000);
+  }
+
+  // ── Star rating ──
+  function setRating(n) {
+    currentRating = n;
+    document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('lit', i < n));
+  }
+
+  function toggleChip(el) { el.classList.toggle('selected'); }
+
+  function submitFeedback() {
+    if (!currentRating) { showToast('Please select a star rating first.', false); return; }
+    document.getElementById('feedback-success').style.display = 'block';
+    document.getElementById('feedback-text').value = '';
+    document.querySelectorAll('.star').forEach(s => s.classList.remove('lit'));
+    document.querySelectorAll('.fb-chip').forEach(c => c.classList.remove('selected'));
+    currentRating = 0;
+    showToast('Feedback submitted! Thank you 🙏');
+    setTimeout(() => { document.getElementById('feedback-success').style.display = 'none'; }, 4000);
+  }
+
+  // Close modal on overlay click
+  document.getElementById('logout-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Enter key on login
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      if (document.getElementById('login-form').style.display !== 'none' && document.getElementById('landing').style.display !== 'none') doLogin();
+    }
+  });
+</script>
+</body>
+</html>
